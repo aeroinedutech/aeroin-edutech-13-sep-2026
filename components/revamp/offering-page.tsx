@@ -280,7 +280,7 @@ export function OfferingPage({ data }: { data: OfferingData }) {
                     src={item.src}
                     alt={item.title}
                     loading="lazy"
-                    className="h-full w-full object-cover transition-transform duration-[1.2s] group-hover:scale-110"
+                    className="h-full w-full object-cover transition-transform [transition-duration:1.2s] group-hover:scale-110"
                   />
                   <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0A1640]/95 via-[#0A1640]/60 to-transparent p-5 text-white">
                     <p className="text-sm font-semibold">{item.title}</p>

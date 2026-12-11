@@ -96,7 +96,7 @@ export default function ResearchInternshipPage() {
                     src={program.img}
                     alt={program.title}
                     loading="lazy"
-                    className="h-full w-full object-cover transition-transform duration-[1.2s] group-hover:scale-105"
+                    className="h-full w-full object-cover transition-transform [transition-duration:1.2s] group-hover:scale-105"
                   />
                   <span className="absolute left-4 top-4 rounded-full bg-[#FF5A1F] px-3 py-1 text-xs font-semibold text-white">
                     Deep Research

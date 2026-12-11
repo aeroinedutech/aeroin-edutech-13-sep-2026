@@ -50,7 +50,7 @@ export function ProgramCard({ program }: { program: CardProgram }) {
           src={program.img}
           alt={program.title}
           loading="lazy"
-          className="h-full w-full object-cover transition-transform duration-[1.2s] ease-out group-hover:scale-[1.07]"
+          className="h-full w-full object-cover transition-transform [transition-duration:1.2s] ease-out group-hover:scale-[1.07]"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-[#0A1640]/55 via-transparent to-transparent" />
         <div className="absolute left-4 top-4 flex flex-wrap gap-2">
