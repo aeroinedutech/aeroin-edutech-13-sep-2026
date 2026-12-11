@@ -61,7 +61,7 @@ export const PROFESSIONAL_PROGRAMS: Program[] = [
     learnerCategory: 'professional',
     subjectCategories: ['AI & Machine Learning', 'Space Technology'],
     image:
-      '/images/hero/AI-Powered Space Mission Planning.jpg',
+      '/images/hero/ai-powered-space-mission-planning.jpg',
     topics: [
       'Space Mission Lifecycle & ConOps',
       'Orbital Mechanics Fundamentals',
@@ -761,7 +761,7 @@ export const PROFESSIONAL_PROGRAMS: Program[] = [
     level: 'Advanced',
     learnerCategory: 'professional',
     subjectCategories: ['Aerospace Engineering', 'Space Technology'],
-    image: '/image copy.png',
+    image: '/image-copy.png',
     learningMode: 'Weekends Only',
     customPricing: {
       duration: '6 Months',

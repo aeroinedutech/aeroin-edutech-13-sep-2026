@@ -3,18 +3,37 @@
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import { Suspense } from 'react';
-import { Button } from '@/components/ui/button';
 import {
-  CheckCircle2,
-  Home,
-  BookOpen,
-  Mail,
-  Clock,
-  IndianRupee,
-  CreditCard,
   BookMarked,
+  CheckCircle2,
+  Clock,
+  CreditCard,
+  IndianRupee,
 } from 'lucide-react';
+import { ArrowButton } from '@/components/revamp/ui';
 import { formatINR } from '@/lib/pricing';
+
+function DetailRow({
+  icon,
+  label,
+  value,
+}: {
+  icon: React.ReactNode;
+  label: string;
+  value: string;
+}) {
+  return (
+    <div className="flex items-start justify-between gap-4 border-b border-[#0A1640]/10 py-3 last:border-0">
+      <span className="flex items-center gap-2 text-sm text-[#0A1640]/60">
+        <span className="text-[#0047FF]">{icon}</span>
+        {label}
+      </span>
+      <span className="max-w-[60%] break-words text-right text-sm font-semibold text-[#0A1640]">
+        {value}
+      </span>
+    </div>
+  );
+}
 
 function SuccessContent() {
   const params = useSearchParams();
@@ -25,72 +44,81 @@ function SuccessContent() {
   const amountRupees = amountPaise / 100;
 
   return (
-    <div className="mx-auto flex max-w-2xl flex-col items-center px-4 py-20 text-center sm:px-6">
-      <div className="mb-6 flex h-20 w-20 items-center justify-center rounded-full bg-emerald-500/15">
-        <CheckCircle2 className="h-12 w-12 text-emerald-400" />
-      </div>
-
-      <h1 className="text-3xl font-bold text-white sm:text-4xl">Payment Successful!</h1>
-      <p className="mt-2 text-lg text-blue-300">Thank You for Enrolling with Aeroin EduTech</p>
-      <p className="mt-4 max-w-lg text-slate-400">
-        Your payment has been successfully completed.
-      </p>
-
-      {/* Payment details card */}
-      <div className="mt-8 w-full rounded-xl border border-white/10 bg-[hsl(222_40%_10%)] p-6 text-left">
-        <h2 className="mb-4 text-sm font-semibold uppercase tracking-wider text-slate-400">
-          Payment Details
-        </h2>
-        <div className="space-y-3">
-          <DetailRow icon={<BookMarked className="h-4 w-4" />} label="Program Name" value={courseName} />
-          <DetailRow icon={<Clock className="h-4 w-4" />} label="Selected Program Duration" value={duration} />
-          <DetailRow icon={<IndianRupee className="h-4 w-4" />} label="Amount Paid" value={formatINR(amountRupees)} />
-          <DetailRow icon={<CreditCard className="h-4 w-4" />} label="Razorpay Payment ID" value={paymentId} />
+    <div className="noise relative overflow-hidden">
+      <div className="blueprint absolute inset-0 opacity-60" />
+      <div className="relative mx-auto flex max-w-2xl flex-col items-center px-4 pb-24 pt-36 text-center sm:px-6 sm:pt-44">
+        <div className="mb-6 flex h-20 w-20 items-center justify-center rounded-full bg-emerald-500/15">
+          <CheckCircle2 className="h-12 w-12 text-emerald-600" />
         </div>
+
+        <h1 className="font-display text-4xl font-semibold text-[#0A1640] sm:text-5xl">
+          Payment Successful!
+        </h1>
+        <p className="mt-3 text-lg font-medium text-[#0047FF]">
+          Thank You for Enrolling with Aeroin EduTech
+        </p>
+        <p className="mt-4 max-w-lg text-[#0A1640]/70">
+          Your payment has been successfully completed.
+        </p>
+
+        <div className="mt-8 w-full rounded-[1.4rem] border border-[#0A1640]/10 bg-white p-6 text-left sm:p-8">
+          <h2 className="eyebrow mb-2 text-[#FF5A1F]">Payment Details</h2>
+          <div className="space-y-3">
+            <DetailRow
+              icon={<BookMarked className="h-4 w-4" />}
+              label="Program Name"
+              value={courseName}
+            />
+            <DetailRow
+              icon={<Clock className="h-4 w-4" />}
+              label="Selected Program Duration"
+              value={duration}
+            />
+            <DetailRow
+              icon={<IndianRupee className="h-4 w-4" />}
+              label="Amount Paid"
+              value={formatINR(amountRupees)}
+            />
+            <DetailRow
+              icon={<CreditCard className="h-4 w-4" />}
+              label="Razorpay Payment ID"
+              value={paymentId}
+            />
+          </div>
+        </div>
+
+        <p className="mt-6 max-w-lg text-sm text-[#0A1640]/70">
+          Your payment has been received successfully. Please check the contact
+          information or instructions provided after payment for the next steps.
+        </p>
+
+        <div className="mt-8 flex flex-wrap justify-center gap-3">
+          <ArrowButton href="/" testId="payment-success-home">
+            Back to Home
+          </ArrowButton>
+          <ArrowButton
+            href="/programs"
+            variant="ghost"
+            testId="payment-success-programs"
+          >
+            Explore More Programs
+          </ArrowButton>
+        </div>
+
+        <Link
+          href="/contact"
+          className="mt-6 text-sm font-semibold text-[#0047FF] underline underline-offset-4"
+        >
+          Contact Aeroin EduTech
+        </Link>
       </div>
-
-      <p className="mt-6 max-w-lg text-sm text-slate-400">
-        Your payment has been received successfully. Please check the contact information or
-        instructions provided after payment for the next steps.
-      </p>
-
-      {/* Action buttons */}
-      <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-        <Button asChild className="bg-blue-600 text-white hover:bg-blue-500">
-          <Link href="/">
-            <Home className="mr-2 h-4 w-4" /> Back to Home
-          </Link>
-        </Button>
-        <Button asChild variant="outline" className="border-white/20 text-slate-200 hover:bg-white/10">
-          <Link href="/programs">
-            <BookOpen className="mr-2 h-4 w-4" /> Explore More Programs
-          </Link>
-        </Button>
-        <Button asChild variant="outline" className="border-white/20 text-slate-200 hover:bg-white/10">
-          <Link href="/contact">
-            <Mail className="mr-2 h-4 w-4" /> Contact Aeroin EduTech
-          </Link>
-        </Button>
-      </div>
-    </div>
-  );
-}
-
-function DetailRow({ icon, label, value }: { icon: React.ReactNode; label: string; value: string }) {
-  return (
-    <div className="flex items-center justify-between border-b border-white/5 pb-3 last:border-0">
-      <span className="flex items-center gap-2 text-sm text-slate-400">
-        <span className="text-blue-400">{icon}</span>
-        {label}
-      </span>
-      <span className="text-right text-sm font-medium text-white">{value}</span>
     </div>
   );
 }
 
 export default function PaymentSuccessPage() {
   return (
-    <Suspense fallback={<div className="py-20 text-center text-slate-400">Loading...</div>}>
+    <Suspense fallback={<div className="min-h-screen bg-[#F5F6F2]" />}>
       <SuccessContent />
     </Suspense>
   );

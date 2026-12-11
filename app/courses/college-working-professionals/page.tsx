@@ -1,5 +1,5 @@
 import { redirect } from 'next/navigation';
 
-export default function CollegeProfessionalPage() {
+export default function CollegeCoursesPage() {
   redirect('/programs?category=professional');
 }

@@ -79,7 +79,7 @@ export default function ValueAddedProgramsPage() {
       <section className="relative flex min-h-[55vh] items-center overflow-hidden">
         <div className="absolute inset-0">
           <Image
-            src="vac_bg.jpg"
+            src="/vac_bg.jpg"
             alt="Value added technical learning"
             fill
             priority

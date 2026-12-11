@@ -16,7 +16,7 @@ export const OFFER_CATEGORIES: OfferCategory[] = [
     title: 'Skilling Programs',
     description:
       'Build practical skills in aerospace, space technology, engineering, and emerging technologies.',
-    image: '/images/hero/image copy 6.png',
+    image: '/images/hero/image-copy-6.png',
     href: '/programs',
     ctaLabel: 'Explore Programs',
     badge: 'LEARN',
@@ -25,7 +25,7 @@ export const OFFER_CATEGORIES: OfferCategory[] = [
     title: 'Boot Camps',
     description:
       'Intensive hands-on learning experiences designed around practical aerospace and technology projects.',
-    image: '/images/hero/image copy 7.png',
+    image: '/images/hero/image-copy-7.png',
     href: '/boot-camps',
     ctaLabel: 'Explore Boot Camps',
     badge: 'EXPERIENCE',
@@ -34,7 +34,7 @@ export const OFFER_CATEGORIES: OfferCategory[] = [
     title: 'Ideation Workshops',
     description:
       'Transform ideas into innovative technical concepts, projects, and solutions.',
-    image: '/images/hero/image copy 8.png',
+    image: '/images/hero/image-copy-8.png',
     href: '/ideation-workshops',
     ctaLabel: 'Explore Workshops',
     badge: 'EXPERIENCE',
@@ -43,7 +43,7 @@ export const OFFER_CATEGORIES: OfferCategory[] = [
     title: 'Faculty Development Programs',
     description:
       'Upskill educators with emerging aerospace, space technology, and modern STEM education practices.',
-    image: '/images/hero/image copy 9.png',
+    image: '/images/hero/image-copy-9.png',
     href: '/faculty-development',
     ctaLabel: 'Explore FDPs',
     badge: 'ENABLE',
@@ -52,7 +52,7 @@ export const OFFER_CATEGORIES: OfferCategory[] = [
     title: 'Value Added Programs',
     description:
       'Specialized technical learning programs designed to complement academic education.',
-    image: '/images/hero/image copy 10.png',
+    image: '/images/hero/image-copy-10.png',
     href: '/value-added-programs',
     ctaLabel: 'Explore Programs',
     badge: 'ENABLE',
@@ -61,7 +61,7 @@ export const OFFER_CATEGORIES: OfferCategory[] = [
     title: 'Space Lab Setup',
     description:
       'Create a practical aerospace and space-technology learning environment for your institution.',
-    image: '/images/hero/image copy 11.png',
+    image: '/images/hero/image-copy-11.png',
     href: '/space-lab',
     ctaLabel: 'Explore Space Labs',
     badge: 'ENABLE',
