@@ -37,7 +37,7 @@ export default function AdminDashboardPage() {
   return (
     <div className="min-h-screen bg-[#F5F6F2]" data-testid="admin-dashboard">
       <header className="border-b border-[#0A1640]/10 bg-white">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
+        <div className="flex container-shell items-center justify-between py-4">
           <Link href="/">
             <Image
               src="/assets/logo-dark.png"
@@ -66,7 +66,7 @@ export default function AdminDashboardPage() {
         </div>
       </header>
 
-      <main className="mx-auto max-w-7xl px-6 py-10">
+      <main className="container-shell py-10">
         <p className="eyebrow text-[#FF5A1F]">Mission control</p>
         <h1 className="mt-2 font-display text-4xl font-semibold text-[#0A1640]">
           Enquiries

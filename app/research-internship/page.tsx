@@ -5,12 +5,20 @@ import { Reveal, SectionHeading } from '@/components/revamp/ui';
 import { RESEARCH_INTERNSHIP_PROGRAMS } from '@/lib/courses';
 import { RESEARCH_CONTENT } from '@/lib/revamp-data';
 import { toCard } from '@/components/revamp/program-card';
+import { pageMetadata } from '@/lib/seo';
 
-export const metadata = {
+export const metadata = pageMetadata({
   title: 'Research Internship in Aerospace & Space Technology | Aeroin EduTech',
   description:
     '3-month research internships in aerospace and space technology with theory, design, simulation, research and research paper publication guidance.',
-};
+  path: '/research-internship',
+  keywords: [
+    'space science programs',
+    'aerospace engineering training',
+    'research internship',
+    'space technology education',
+  ],
+});
 
 const programs = RESEARCH_INTERNSHIP_PROGRAMS.map((program) => ({
   ...toCard(program),
@@ -68,7 +76,7 @@ export default function ResearchInternshipPage() {
 
       <section
         id="research-programs"
-        className="mx-auto max-w-7xl scroll-mt-24 px-6 pb-24 sm:px-10"
+        className="container-shell scroll-mt-24 pb-24"
       >
         <SectionHeading
           index="01"
@@ -166,13 +174,14 @@ export default function ResearchInternshipPage() {
           <img
             src="/assets/facts.jpg"
             alt=""
+            aria-hidden="true"
             loading="lazy"
             decoding="async"
             className="absolute inset-0 h-full w-full object-cover opacity-30"
           />
         </picture>
         <div className="blueprint-dark absolute inset-0" />
-        <div className="relative mx-auto max-w-7xl px-6 sm:px-10">
+        <div className="relative container-shell">
           <SectionHeading
             dark
             index="02"
@@ -206,7 +215,7 @@ export default function ResearchInternshipPage() {
         </div>
       </section>
 
-      <section className="mx-auto grid max-w-7xl gap-12 px-6 py-24 sm:px-10 lg:grid-cols-2">
+      <section className="grid grid-cols-1 container-shell gap-12 py-24 lg:grid-cols-2">
         <Reveal>
           <SectionHeading
             index="03"
@@ -226,7 +235,7 @@ export default function ResearchInternshipPage() {
         </Reveal>
       </section>
 
-      <section className="mx-auto max-w-7xl px-6 pb-24 sm:px-10">
+      <section className="container-shell pb-24">
         <SectionHeading
           index="05"
           eyebrow="What You'll Gain"

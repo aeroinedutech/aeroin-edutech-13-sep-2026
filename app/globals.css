@@ -42,6 +42,14 @@
   }
   html {
     scroll-behavior: smooth;
+    font-family: var(--font-inter), Inter, ui-sans-serif, system-ui, sans-serif;
+  }
+  button,
+  input,
+  optgroup,
+  select,
+  textarea {
+    font-family: inherit;
   }
 }
 
@@ -89,13 +97,13 @@
    ============================================================ */
 
 .font-display {
-  font-family: var(--font-outfit), Outfit, ui-sans-serif, system-ui, sans-serif;
+  font-family: var(--font-inter), Inter, ui-sans-serif, system-ui, sans-serif;
   letter-spacing: -0.03em;
 }
 
 .font-mono-tech,
 .eyebrow {
-  font-family: var(--font-jetbrains), 'JetBrains Mono', ui-monospace, monospace;
+  font-family: var(--font-inter), Inter, ui-sans-serif, system-ui, sans-serif;
 }
 
 .eyebrow {
@@ -162,41 +170,216 @@
   box-shadow: 0 24px 60px -24px rgba(10, 22, 64, 0.28);
 }
 
-@keyframes spin-slow {
-  from {
-    transform: rotate(0deg);
+.dt-section {
+  overflow: hidden;
+  max-width: 100%;
+  padding-block: 1.5rem;
+  border-block: 1px solid rgb(10 22 64 / 10%);
+  background: white;
+}
+.dt-section:focus-visible {
+  outline: 2px solid #0047ff;
+  outline-offset: -4px;
+}
+.dt-row {
+  overflow: hidden;
+  padding-block: 0.25rem;
+  mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+}
+.dt-track {
+  display: flex;
+  width: max-content;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  animation: dt-scroll 70s linear infinite;
+}
+.dt-item {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  color: #0a1640;
+  font-family: var(--dt-sans), sans-serif;
+  font-size: clamp(32px, 5vw, 68px);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+.dt-item::after {
+  content: '✦' / '';
+  color: #ff5a1f;
+  margin-inline: clamp(1rem, 3vw, 3rem);
+  font-family: sans-serif;
+  font-size: 18px;
+}
+.dt-term {
+  display: inline-block;
+  padding-block: 0.12em;
+}
+.dt-section:hover .dt-track,
+.dt-section:focus-within .dt-track {
+  animation-play-state: paused;
+}
+@keyframes dt-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@media (min-width: 640px) {
+  .dt-section { padding-block: 2rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dt-row {
+    mask-image: none;
+    -webkit-mask-image: none;
   }
+  .dt-track {
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+    padding: 0.5rem 1rem;
+    animation: none;
+    transform: none;
+  }
+  .dt-item {
+    flex: 0 1 auto;
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    text-align: center;
+  }
+  .dt-item[aria-hidden='true'],
+  .dt-item::after { display: none; }
+}
+
+/* ============================================================
+   Shared motion utilities — used by the partners marquee,
+   the launch console and the floating logo cards.
+   ============================================================ */
+
+@keyframes aeroin-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -9px, 0);
+  }
+}
+.aeroin-float {
+  animation: aeroin-float 7s ease-in-out infinite;
+}
+
+@keyframes aeroin-orbit {
   to {
     transform: rotate(360deg);
   }
 }
-.spin-slow {
-  animation: spin-slow 40s linear infinite;
+.aeroin-orbit {
+  animation: aeroin-orbit 70s linear infinite;
 }
-.spin-rev {
-  animation: spin-slow 60s linear infinite reverse;
+.aeroin-orbit-reverse {
+  animation: aeroin-orbit 48s linear infinite reverse;
+}
+
+@keyframes aeroin-marquee-left {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+@keyframes aeroin-marquee-right {
+  from {
+    transform: translate3d(-50%, 0, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+.aeroin-marquee {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation-name: aeroin-marquee-left;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+.aeroin-marquee[data-direction='right'] {
+  animation-name: aeroin-marquee-right;
+}
+.aeroin-marquee-group:hover .aeroin-marquee,
+.aeroin-marquee-group:focus-within .aeroin-marquee {
+  animation-play-state: paused;
+}
+
+@keyframes aeroin-pulse-ring {
+  0% {
+    transform: scale(0.8);
+    opacity: 0.5;
+  }
+  70% {
+    transform: scale(1.35);
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+.aeroin-pulse-ring {
+  animation: aeroin-pulse-ring 3.6s ease-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .spin-slow,
-  .spin-rev {
-    animation: none;
+  .aeroin-float,
+  .aeroin-orbit,
+  .aeroin-orbit-reverse,
+  .aeroin-marquee,
+  .aeroin-pulse-ring {
+    animation: none !important;
+  }
+  .aeroin-marquee {
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+    transform: none !important;
+  }
+  .aeroin-marquee > ul {
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding-right: 0;
+  }
+  .aeroin-marquee [data-marquee-clone='true'] {
+    display: none;
   }
 }
 
-@keyframes revamp-marquee {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-50%);
+/* ── Shared page container ───────────────────────────────────────────────
+   Full-width layout: the content box spans ~92% of the viewport on desktop
+   (capped at 1440px) with comfortable gutters on tablet and mobile so the
+   header, hero, sections and footer all share the same left/right edges.
+   Declared outside Tailwind layers so it reliably owns width and gutters.  */
+.container-shell {
+  width: 100%;
+  max-width: 1440px;
+  margin-inline: auto;
+  padding-inline: 1.5rem;
+}
+
+@media (min-width: 640px) {
+  .container-shell {
+    padding-inline: 2.5rem;
   }
 }
-.revamp-marquee-track {
-  display: flex;
-  width: max-content;
-  animation: revamp-marquee 72s linear infinite;
-}
-.revamp-marquee-track:hover {
-  animation-play-state: paused;
+
+@media (min-width: 1024px) {
+  .container-shell {
+    width: 92%;
+    padding-inline: 0;
+  }
 }

@@ -7,41 +7,6 @@ import { ArrowButton, CountUp } from './ui';
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
-function OrbitArt() {
-  return (
-    <svg
-      viewBox="0 0 600 600"
-      className="pointer-events-none absolute -inset-[12%] h-[124%] w-[124%]"
-      aria-hidden="true"
-    >
-      <g className="spin-slow" style={{ transformOrigin: '300px 300px' }}>
-        <circle
-          cx="300"
-          cy="300"
-          r="290"
-          fill="none"
-          stroke="#0A1640"
-          strokeOpacity="0.14"
-          strokeDasharray="2 8"
-        />
-        <circle cx="590" cy="300" r="7" fill="#FF5A1F" />
-      </g>
-      <g className="spin-rev" style={{ transformOrigin: '300px 300px' }}>
-        <ellipse
-          cx="300"
-          cy="300"
-          rx="250"
-          ry="110"
-          fill="none"
-          stroke="#0047FF"
-          strokeOpacity="0.25"
-        />
-        <circle cx="50" cy="300" r="5" fill="#0047FF" />
-      </g>
-    </svg>
-  );
-}
-
 function HeroVisual({
   scrollYProgress,
 }: {
@@ -80,7 +45,6 @@ function HeroVisual({
       onMouseLeave={handleMouseLeave}
       data-testid="hero-visual"
     >
-      <OrbitArt />
       <motion.div
         style={{ rotateX, rotateY, transformStyle: 'preserve-3d' }}
         className="relative"
@@ -155,13 +119,13 @@ export function Hero() {
   return (
     <section
       ref={sectionRef}
-      className="noise relative overflow-hidden pb-16 pt-32 sm:pt-40"
+      className="noise relative overflow-hidden pb-28 pt-32 sm:pt-40"
       data-testid="hero-section"
     >
       <div className="blueprint absolute inset-0 [mask-image:radial-gradient(ellipse_at_30%_40%,black_30%,transparent_75%)]" />
       <div className="absolute -right-40 top-20 h-[520px] w-[520px] rounded-full bg-[#0047FF]/10 blur-[120px]" />
 
-      <div className="relative mx-auto grid max-w-7xl items-center gap-14 px-6 sm:px-10 lg:grid-cols-12">
+      <div className="relative grid grid-cols-1 container-shell items-center gap-14 lg:grid-cols-12">
         <motion.div style={{ y: textY }} className="lg:col-span-7">
           <motion.div
             initial={{ opacity: 0, y: 16 }}
@@ -183,7 +147,7 @@ export function Hero() {
           </motion.div>
 
           <h1
-            className="font-display text-[3.4rem] font-semibold leading-[0.9] text-[#0A1640] sm:text-7xl lg:text-[7.4rem]"
+            className="font-display text-[clamp(2.75rem,14vw,3.4rem)] font-semibold leading-[0.9] text-[#0A1640] sm:text-7xl lg:text-[7.4rem]"
             data-testid="hero-heading"
           >
             {lines.map((line, index) => (
@@ -243,16 +207,6 @@ export function Hero() {
 
         <div className="lg:col-span-5">
           <HeroVisual scrollYProgress={scrollYProgress} />
-        </div>
-      </div>
-
-      <div className="relative mx-auto mt-20 flex max-w-7xl items-center justify-between border-t border-[#0A1640]/10 px-6 pt-6 sm:px-10">
-        <div className="flex flex-wrap gap-x-8 gap-y-2">
-          {['Learn', 'Build', 'Research', 'Innovate'].map((item, index) => (
-            <span key={item} className="eyebrow text-[#0A1640]/70">
-              <span className="text-[#FF5A1F]">0{index + 1}</span> {item}
-            </span>
-          ))}
         </div>
       </div>
     </section>

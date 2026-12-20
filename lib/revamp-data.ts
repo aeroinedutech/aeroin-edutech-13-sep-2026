@@ -7,6 +7,7 @@ export const SITE = {
   instagram: 'https://www.instagram.com/aeroin_edutech/',
   linkedin:
     'https://www.linkedin.com/company/aeroin-edutech/?originalSubdomain=in',
+  twitter: 'https://x.com/aerodotin',
   youtube: 'https://www.youtube.com/@AeroinEduTech',
   map: 'https://maps.app.goo.gl/gqC77wQVMfURMApt6',
   address: [
@@ -84,29 +85,79 @@ export const OFFER_LINKS = [
 
 export const LEARNING_PATHS = [
   {
-    name: 'Free Demo Session',
-    dur: '1-on-1 Live',
-    text: 'A free demo session to experience our teaching methodology before enrolling in a full program.',
+    id: 'discovery',
+    title: 'Personalised Discovery Session',
+    level: 'Beginner',
+    duration: '1-on-1 Live Session',
+    whatYoullLearn: [
+      'Understand your goals and interests',
+      'Explore our learning approach and curriculum',
+      'Ask questions about programs and pathways',
+    ],
+    outcome: "You'll leave with a clear learning path tailored to your aspirations.",
+    cta: 'Explore Programs',
+    icon: 'compass',
+    badgeColor: 'primary',
   },
   {
-    name: 'Master Program',
-    dur: '15 Days',
-    text: 'Build your technical foundation and understand core concepts.',
+    id: 'mastery',
+    title: 'Master Program',
+    level: 'Intermediate',
+    duration: '15 Days',
+    whatYoullLearn: [
+      'Build your technical foundation',
+      'Understand core concepts in space technology',
+      'Complete hands-on exercises and assessments',
+    ],
+    outcome: "You'll leave with a solid foundation in aerospace fundamentals.",
+    cta: 'Enquire Now',
+    icon: 'book-open',
+    badgeColor: 'default',
   },
   {
-    name: 'Innovative Program',
-    dur: '4 Weeks',
-    text: 'Apply concepts through design activities and engineering simulation.',
+    id: 'innovation',
+    title: 'Innovative Program',
+    level: 'Intermediate',
+    duration: '4 Weeks',
+    whatYoullLearn: [
+      'Apply concepts through design activities',
+      'Use engineering simulation tools',
+      'Prototype and iterate on your ideas',
+    ],
+    outcome: "You'll leave with a working prototype and design portfolio.",
+    cta: 'Enquire Now',
+    icon: 'drafting-compass',
+    badgeColor: 'default',
   },
   {
-    name: 'Advanced Program',
-    dur: '8 Weeks',
-    text: 'Work on design, simulation, and research-oriented activities.',
+    id: 'advanced',
+    title: 'Advanced Program',
+    level: 'Advanced',
+    duration: '8 Weeks',
+    whatYoullLearn: [
+      'Work on design, simulation, and research-oriented activities',
+      'Develop advanced aerospace systems thinking',
+      'Engage in industry-relevant projects',
+    ],
+    outcome: "You'll leave with advanced skills and a project showcase.",
+    cta: 'Enquire Now',
+    icon: 'cpu',
+    badgeColor: 'default',
   },
   {
-    name: 'Deep Research Program',
-    dur: '3 Months',
-    text: 'Comprehensive research pathway with paper preparation and publication guidance.',
+    id: 'research',
+    title: 'Deep Research Program',
+    level: 'Expert',
+    duration: '3 Months',
+    whatYoullLearn: [
+      'Conduct comprehensive research in your domain',
+      'Prepare and guide paper publications',
+      'Navigate research methodology and citations',
+    ],
+    outcome: "You'll leave with a research paper and publication pathway.",
+    cta: 'Enquire Now',
+    icon: 'flask-conical',
+    badgeColor: 'premium',
   },
 ];
 
@@ -585,7 +636,7 @@ export const UNIVERSITIES = [
 
 export const CAREERS_CONTENT = {
   intro:
-    'Aeroin EduTech is looking for passionate and talented individuals who are interested in aerospace education, engineering, space technology, technical training, student mentoring, and project development. If you are passionate about technology and education and would like to be part of our growing team, explore our current openings below.',
+    'Some of us teach. Some build partnerships, spark conversations, or keep every program running smoothly. Together, we help curiosity take flight. Find your place in training, projects, marketing, business development, telecalling, sales, or operations and put your strengths to work at Aeroin EduTech.',
   jobs: [
     {
       short: 'Technical Trainer',
@@ -666,6 +717,70 @@ export const CAREERS_CONTENT = {
         'Other engineering or technical fields',
       ],
     },
+    {
+      short: "Digital Marketing Executive",
+      title: "Digital Marketing Executive",
+      about: "Help grow Aeroin EduTech’s online presence and connect students and institutions with our aerospace and STEM education programs.",
+      resp: [
+        "Plan and manage social media content and digital campaigns.",
+        "Support search engine optimization, email marketing, and online promotions.",
+        "Create engaging content for programs, workshops, and events.",
+        "Track campaign performance and enquiries to improve results.",
+      ],
+      bg: [
+        "Background in marketing, communications, or a related field.",
+        "Familiarity with social media platforms, SEO, and digital analytics.",
+        "Strong writing, creativity, and communication skills.",
+      ],
+    },
+    {
+      short: "Business Development Executive",
+      title: "Business Development Executive",
+      about: "Build relationships with schools, colleges, and partner organizations to expand participation in Aeroin EduTech’s educational programs.",
+      resp: [
+        "Identify and reach out to prospective institutional partners and customers.",
+        "Present programs, workshops, and partnership opportunities.",
+        "Prepare proposals and follow up on enquiries.",
+        "Coordinate with internal teams and maintain accurate lead records.",
+      ],
+      bg: [
+        "Background in business, marketing, management, or a related field.",
+        "Strong presentation, negotiation, and relationship-building skills.",
+        "Interest in education partnerships and business development.",
+      ],
+    },
+    {
+      short: "Telecaller Executive",
+      title: "Telecaller Executive",
+      about: "Connect with prospective students, parents, and institutions by phone, explain our programs, and support them through the enquiry process.",
+      resp: [
+        "Handle incoming enquiries and make outbound calls to prospective learners.",
+        "Explain program details and answer questions clearly.",
+        "Follow up on enquiries and coordinate with the admissions and sales teams.",
+        "Maintain accurate call records and follow-up schedules.",
+      ],
+      bg: [
+        "Clear verbal communication and active listening skills.",
+        "A patient, helpful approach to handling customer enquiries.",
+        "Basic computer skills and familiarity with spreadsheets or CRM tools.",
+      ],
+    },
+    {
+      short: "Sales and Operations Executive",
+      title: "Sales and Operations Executive",
+      about: "Support program enrolments and day-to-day coordination to help deliver a smooth experience for Aeroin EduTech’s learners and institutional partners.",
+      resp: [
+        "Follow up with prospective customers and support program enrolments.",
+        "Coordinate schedules, registrations, and program logistics.",
+        "Work with trainers and internal teams to support program delivery.",
+        "Maintain sales and operational records and resolve routine customer queries.",
+      ],
+      bg: [
+        "Background in business, commerce, management, or a related field.",
+        "Strong organizational, communication, and customer service skills.",
+        "Familiarity with spreadsheets, record keeping, and team coordination.",
+      ],
+    },
   ],
   steps: [
     'Updated CV / Resume',
@@ -683,3 +798,9 @@ export const ENQUIRY_TYPES = [
   'Space Lab Setup',
   'Other',
 ];
+
+
+export const TESTIMONIALS = Array.from({ length: 10 }, () => ({
+  name: 'Student Name',
+  text: 'Testimonial coming soon',
+}));

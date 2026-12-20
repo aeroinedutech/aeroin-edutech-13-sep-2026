@@ -1,0 +1,555 @@
+/* ==========================================================================
+   Learning Paths — Aeroin EduTech
+   Light background · navy #0A1640 · blue #0B3CFF · orange-red #FF5A36
+   All selectors prefixed with .learning- to avoid collisions.
+   ========================================================================== */
+
+.learning-path-section {
+  --learning-navy: #0a1640;
+  --learning-navy-deep: #060e2c;
+  --learning-blue: #0b3cff;
+  --learning-orange: #ff5a36;
+  --learning-orange-soft: #ff8f78;
+  --learning-white: #ffffff;
+  --learning-body: rgba(10, 22, 64, 0.76);
+  --learning-muted: rgba(10, 22, 64, 0.62);
+  --learning-border: rgba(255, 255, 255, 0.12);
+  --learning-radius: 20px;
+  --learning-sans: var(--font-inter), Inter, ui-sans-serif, system-ui,
+    -apple-system, 'Segoe UI', sans-serif;
+  --learning-mono: ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas,
+    'Liberation Mono', monospace;
+
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(4rem, 6vw, 5rem) 0 6rem;
+  scroll-margin-top: 5rem;
+  color: var(--learning-navy);
+  font-family: var(--learning-sans);
+  background: #f5f6f2;
+}
+
+/* Faint starfield */
+.learning-path-section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    radial-gradient(2px 2px at 20% 30%, rgba(0, 60, 255, 0.15), transparent 50%),
+    radial-gradient(2px 2px at 80% 70%, rgba(255, 90, 54, 0.1), transparent 50%),
+    radial-gradient(1px 1px at 50% 50%, rgba(255, 255, 255, 0.06), transparent 50%);
+  background-size: 300px 300px, 250px 250px, 200px 200px;
+  opacity: 0.4;
+}
+
+/* Subtle grid */
+.learning-path-section::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, rgba(10, 22, 64, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(10, 22, 64, 0.03) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+/* ── Container ─────────────────────────────────────────────────────────── */
+.learning-container {
+  position: relative;
+  z-index: 1;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding: 0 clamp(1rem, 2vw, 1.5rem);
+}
+
+/* ── Header ────────────────────────────────────────────────────────────── */
+.learning-head {
+  max-width: 640px;
+}
+
+.learning-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0 0 1rem;
+  font-family: var(--learning-mono);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  line-height: 1.2;
+  text-transform: uppercase;
+  color: var(--learning-orange);
+}
+
+.learning-eyebrow-prefix {
+  letter-spacing: 0.1em;
+  color: rgba(10, 22, 64, 0.45);
+}
+
+.learning-eyebrow-line {
+  display: block;
+  width: 2rem;
+  height: 1px;
+  background: linear-gradient(90deg, var(--learning-orange), transparent);
+}
+
+.learning-heading {
+  margin: 0 0 1rem;
+  font-size: clamp(2rem, 4vw, 2.5rem);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--learning-navy);
+  text-wrap: balance;
+}
+
+.learning-heading-accent {
+  color: var(--learning-blue);
+}
+
+.learning-intro {
+  max-width: 640px;
+  margin: 0;
+  font-size: clamp(0.9375rem, 0.25vw + 0.95rem, 1.0625rem);
+  line-height: 1.7;
+  color: var(--learning-body);
+}
+
+/* ── Stepper / connector line ──────────────────────────────────────────── */
+.learning-stepper {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  padding: 2rem 0;
+  margin: 2rem 0;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  cursor: default;
+}
+
+.learning-stepper::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  translate: -50%;
+  inset-block: 1rem;
+  width: 100%;
+  max-width: 1400px;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    var(--learning-border) 1px,
+    transparent 1px
+  );
+  background-size: 28px 2px;
+  z-index: 0;
+}
+
+.learning-stepper-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0 1rem;
+  scroll-snap-align: start;
+  z-index: 1;
+  white-space: nowrap;
+}
+
+.learning-stage-dot {
+  width: 28px;
+  height: 28px;
+  border: 2px solid var(--learning-border);
+  border-radius: 999px;
+  position: relative;
+  flex-shrink: 0;
+  transition:
+    border-color 0.25s ease,
+    background-color 0.25s ease;
+  scroll-snap-stop: always;
+}
+
+.learning-stage-dot::after {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  border-radius: inherit;
+  background: transparent;
+  z-index: 1;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.learning-stage-dot.active::after,
+.learning-stage-dot:hover::after {
+  opacity: 1;
+  background: var(--learning-orange);
+}
+
+.learning-stage-dot.active {
+  border-color: var(--learning-orange);
+  background: var(--learning-orange);
+}
+
+.learning-stage-number {
+  font-family: var(--learning-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.05em;
+  color: var(--learning-navy);
+}
+
+.learning-stage-label {
+  font-size: 0.6875rem;
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--learning-muted);
+}
+
+/* ── Cards ──────────────────────────────────────────────────────────────── */
+.learning-grid {
+  display: grid;
+  gap: clamp(1rem, 2vw, 1.25rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.learning-grid--desktop {
+  @media (min-width: 1024px) {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+.learning-grid--tablet {
+  @media (min-width: 640px) and (max-width: 1023px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.learning-grid--mobile {
+  @media (max-width: 639px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.learning-card {
+  --card-height: 384px;
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: var(--card-height);
+  min-height: 340px;
+  overflow: hidden;
+  border: 1px solid var(--learning-border);
+  border-radius: var(--learning-radius);
+  background: #ffffff;
+  color: inherit;
+  text-decoration: none;
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.35s ease,
+    box-shadow 0.35s ease;
+  will-change: transform;
+  scroll-snap: none;
+}
+
+.learning-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--learning-orange);
+  box-shadow: 0 12px 40px -12px rgba(255, 90, 54, 0.3);
+}
+
+.learning-card:focus-visible {
+  outline: 2px solid var(--learning-orange-soft);
+  outline-offset: 3px;
+  transform: translateY(-6px);
+}
+
+.learning-card--premium {
+  border-color: var(--learning-navy);
+  background: linear-gradient(
+    180deg,
+    #0e1a48 0%,
+    #0a1640 100%
+  );
+  color: #ffffff;
+}
+
+.learning-card--premium * {
+  color: inherit !important;
+}
+
+.learning-card--premium .learning-stage-dot {
+  border-color: var(--learning-orange-soft);
+  background: var(--learning-orange-soft);
+}
+
+.learning-card--premium .learning-stage-number {
+  color: var(--learning-orange-soft);
+}
+
+.learning-card--premium .learning-level-tag {
+  .learning-level-bg {
+    background: linear-gradient(
+      180deg,
+      rgba(255, 90, 54, 0.3),
+      rgba(255, 143, 120, 0.2)
+    );
+  }
+}
+
+.learning-card--focused {
+  @media (prefers-reduced-motion: reduce) {
+    transform: none !important;
+    border-color: var(--learning-orange) !important;
+    box-shadow: none !important;
+  }
+}
+
+/* ── Stage badge / level tag ───────────────────────────────────────────── */
+.learning-level-tag {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  z-index: 10;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.35rem 0.6rem;
+  border-radius: 999px;
+  font-family: var(--learning-mono);
+  font-size: 0.625rem;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.04em;
+}
+
+.learning-level-bg {
+  display: inline-block;
+  width: 6px;
+  height: 1.2em;
+  border-radius: 3px 3px 0 0;
+  margin-right: 0.5rem;
+}
+
+.learning-level-tag:hover {
+  opacity: 0.9;
+}
+
+/* ── Title ──────────────────────────────────────────────────────────────── */
+.learning-card-title {
+  margin: 0;
+  font-size: clamp(1.25rem, 0.4vw + 1.1rem, 1.3125rem);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  color: var(--learning-navy);
+  white-space: normal;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}
+
+/* ── What you'll learn bullets ─────────────────────────────────────────── */
+.learning- bullets {
+  margin: 0.75rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.learning-bullet {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  padding: 0.35rem 0;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--learning-muted);
+}
+
+.learning-bullet-icon {
+  flex-shrink: 0;
+  margin-top: 0.1rem;
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--learning-orange);
+  transform: translateY(2px);
+}
+
+/* ── Outcome line ──────────────────────────────────────────────────────── */
+.learning-outcome {
+  margin: auto 0 0;
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--learning-muted);
+  text-align: left;
+}
+
+/* ── CTA button ────────────────────────────────────────────────────────── */
+.learning-cta-wrapper {
+  margin-top: auto;
+  padding: 0.75rem 0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.learning-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1.2rem;
+  border-radius: 999px;
+  font-family: var(--learning-sans);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+  min-height: 36px;
+  min-width: 80px;
+  text-align: center;
+}
+
+.learning-cta-btn:hover {
+  transform: translateY(-1px);
+}
+
+.learning-cta-btn.primary {
+  background: var(--learning-orange);
+  color: #08122e;
+}
+
+.learning-cta-btn.secondary {
+  background: transparent;
+  border: 1px solid var(--learning-border);
+  color: var(--learning-navy);
+}
+
+.learning-cta-btn.premium {
+  background: #0a1640;
+  color: #ffffff;
+}
+
+.learning-cta-arrow {
+  font-size: 0.75rem;
+  stroke-width: 1.5;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.learning-cta-btn:hover .learning-cta-arrow,
+.learning-cta-btn:focus-visible .learning-cta-arrow {
+  transform: translateX(2px);
+}
+
+/* ── Mobile vertical timeline ──────────────────────────────────────────── */
+.learning-timeline-mobile {
+  position: relative;
+  padding-left: 1.5rem;
+}
+
+.learning-timeline-mobile::before {
+  content: '';
+  position: absolute;
+  left: 0.8rem;
+  inset-block: 0;
+  width: 2px;
+  background: var(--learning-border);
+  opacity: 0.5;
+}
+
+.learning-timeline-mobile .learning-card {
+  @media (max-width: 639px) {
+    flex-direction: row;
+    align-items: flex-start;
+    padding: 1rem;
+  }
+}
+
+.learning-timeline-mobile .learning-level-tag {
+  position: static;
+  margin-bottom: 0.5rem;
+  flex-direction: row;
+  align-items: center;
+}
+
+.learning-timeline-mobile .learning-card-title {
+  font-size: 1rem;
+  -webkit-line-clamp: 3;
+          line-clamp: 3;
+}
+
+.learning-timeline-mobile .learning-outcome {
+  font-size: 0.6875rem;
+}
+
+/* ── Reduced motion ────────────────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .learning-stepper::before {
+    animation: none;
+  }
+
+  .learning-stage-dot,
+  .learning-stage-dot::after {
+    transition: none;
+  }
+
+  .learning-card {
+    transition: none;
+  }
+
+  .learning-card:hover,
+  .learning-card:focus-visible {
+    transform: none;
+  }
+
+  .learning-cta-btn {
+    transition: none;
+  }
+}
+
+@keyframes learningLineFill {
+  from {
+    stroke-dashoffset: 200;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Stage 1 "Start here" primary emphasis */
+.learning-stage-first .learning-stage-dot,
+.learning-stage-first .learning-stage-number {
+  color: var(--learning-orange) !important;
+  background: var(--learning-orange) !important;
+  border-color: var(--learning-orange) !important;
+}
+
+.learning-stage-first .learning-level-tag .learning-level-bg {
+  background: linear-gradient(to bottom, var(--learning-orange), var(--learning-orange-soft));
+}
+
+/* Stage 5 premium */
+.learning-stage-last .learning-stage-dot,
+.learning-stage-last .learning-stage-number {
+  color: var(--learning-orange-soft) !important;
+  background: var(--learning-orange-soft) !important;
+  border-color: var(--learning-orange-soft) !important;
+}

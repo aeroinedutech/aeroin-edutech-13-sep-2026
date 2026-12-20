@@ -87,11 +87,11 @@ export interface LearningPath {
 export const LEARNING_PATHS: LearningPath[] = [
   {
     number: '01',
-    label: 'Free Demo Session',
+    label: 'Personalised Discovery Session',
     duration: '1-on-1 Live Session',
-    structure: 'Introductory Session',
+    structure: 'Introductory Experience',
     icon: 'Zap',
-    description: 'A free demo session to experience our teaching methodology before enrolling in a full program.',
+    description: 'Experience our learning approach through an interactive, one-on-one session with our expert instructors. Explore our programs, ask questions, and discover the learning path that best matches your interests and goals.',
   },
   {
     number: '02',

@@ -106,7 +106,7 @@ export function ArrowButton({
     <Link
       href={href}
       data-testid={testId}
-      className={`group inline-flex items-center gap-3 rounded-full py-2 pl-6 pr-2 text-sm font-semibold transition-colors duration-300 ${BUTTON_VARIANTS[variant]} ${className}`}
+      className={`group inline-flex shrink-0 items-center gap-3 whitespace-nowrap rounded-full py-2 pl-6 pr-2 text-sm font-semibold transition-colors duration-300 ${BUTTON_VARIANTS[variant]} ${className}`}
     >
       {children}
       <span className="grid h-9 w-9 place-items-center rounded-full bg-white/15 transition-transform duration-500 group-hover:rotate-45">

@@ -20,6 +20,7 @@ import {
 import { PRICING_TIERS, formatINR } from '@/lib/pricing';
 import { whatsappLink } from '@/lib/enquiry';
 import { RESEARCH_CONTENT } from '@/lib/revamp-data';
+import { breadcrumbJsonLd, courseJsonLd, pageMetadata } from '@/lib/seo';
 import { HeadlineLines, Reveal, SectionHeading } from '@/components/revamp/ui';
 import { ProgramCard, toCard } from '@/components/revamp/program-card';
 
@@ -36,12 +37,17 @@ export async function generateStaticParams() {
 export function generateMetadata({ params }: PageProps): Metadata {
   const program = getProgramBySlug(params.slug);
   if (!program) {
-    return { title: 'Program Not Found | Aeroin EduTech' };
+    return {
+      title: 'Program Not Found | Aeroin EduTech',
+      robots: { index: false, follow: true },
+    };
   }
-  return {
+  return pageMetadata({
     title: `${program.name} | Aeroin EduTech`,
     description: program.shortDescription,
-  };
+    path: `/programs/${program.slug}`,
+    keywords: program.subjectCategories.map((subject) => `${subject} program`),
+  });
 }
 
 const CATEGORY_LABEL: Record<string, string> = {
@@ -109,9 +115,34 @@ export default function ProgramDetailPage({ params }: PageProps) {
 
   return (
     <div data-testid="program-detail-page">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify([
+            courseJsonLd({
+              name: program.name,
+              description: program.shortDescription,
+              slug: program.slug,
+              price: isResearch
+                ? PRICING_TIERS[4].amount
+                : customPricing?.amount,
+              mode,
+              duration: isResearch ? '3 Months' : customPricing?.duration,
+            }),
+            breadcrumbJsonLd([
+              { name: 'Home', path: '/' },
+              {
+                name: isResearch ? 'Research Internship' : 'Programs',
+                path: isResearch ? '/research-internship' : '/programs',
+              },
+              { name: program.name, path: `/programs/${program.slug}` },
+            ]),
+          ]),
+        }}
+      />
       <section className="relative overflow-hidden pb-16 pt-32 sm:pt-40">
         <div className="blueprint absolute inset-0 opacity-70" />
-        <div className="relative mx-auto grid max-w-7xl gap-12 px-6 sm:px-10 lg:grid-cols-2 lg:items-center">
+        <div className="relative grid grid-cols-1 container-shell gap-12 lg:grid-cols-2 lg:items-center">
           <div>
             <Link
               href={isResearch ? '/research-internship' : '/programs'}
@@ -206,7 +237,7 @@ export default function ProgramDetailPage({ params }: PageProps) {
       </section>
 
       {isResearch && (
-        <section className="mx-auto max-w-7xl px-6 pb-16 sm:px-10">
+        <section className="container-shell pb-16">
           <SectionHeading
             index="—"
             eyebrow="Research Internship Structure"
@@ -233,7 +264,7 @@ export default function ProgramDetailPage({ params }: PageProps) {
         </section>
       )}
 
-      <section className="mx-auto grid max-w-7xl gap-12 px-6 pb-20 sm:px-10 lg:grid-cols-[1.1fr_0.9fr]">
+      <section className="grid grid-cols-1 container-shell gap-12 pb-20 lg:grid-cols-[1.1fr_0.9fr]">
         <div className="space-y-12">
           <Reveal>
             <h2 className="font-display text-3xl font-semibold text-[#0A1640]">
@@ -355,7 +386,7 @@ export default function ProgramDetailPage({ params }: PageProps) {
         className="scroll-mt-24 bg-[#EEF0EA] py-20"
         data-testid="program-pricing"
       >
-        <div className="mx-auto max-w-7xl px-6 sm:px-10">
+        <div className="container-shell">
           <SectionHeading
             index="₹"
             eyebrow={
@@ -440,7 +471,7 @@ export default function ProgramDetailPage({ params }: PageProps) {
 
           {!isResearch && !customPricing && (
             <>
-              <div className="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-5">
+              <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
                 {PRICING_TIERS.map((tier, index) => {
                   const popular = tier.popular;
                   const demo = tier.isFreeDemo;
@@ -516,7 +547,7 @@ export default function ProgramDetailPage({ params }: PageProps) {
                 <h3 className="font-display text-2xl font-semibold text-[#0A1640]">
                   Learning Progression
                 </h3>
-                <ol className="mt-6 grid gap-3 md:grid-cols-5">
+                <ol className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
                   {PRICING_TIERS.map((tier, index) => (
                     <li
                       key={tier.id}
@@ -540,7 +571,7 @@ export default function ProgramDetailPage({ params }: PageProps) {
         </div>
       </section>
 
-      <section className="mx-auto max-w-7xl px-6 py-24 sm:px-10">
+      <section className="container-shell py-24">
         <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
           <SectionHeading
             index="→"

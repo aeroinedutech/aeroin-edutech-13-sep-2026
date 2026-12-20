@@ -148,7 +148,7 @@ export function OfferingPage({ data }: { data: OfferingData }) {
       </PageHero>
 
       {data.about && (
-        <section className="mx-auto grid max-w-7xl gap-10 px-6 pb-20 sm:px-10 lg:grid-cols-2">
+        <section className="grid grid-cols-1 container-shell gap-10 pb-20 lg:grid-cols-2">
           <SectionHeading
             index="01"
             eyebrow="Overview"
@@ -161,7 +161,7 @@ export function OfferingPage({ data }: { data: OfferingData }) {
       )}
 
       {data.features && (
-        <section className="mx-auto max-w-7xl px-6 pb-20 sm:px-10">
+        <section className="container-shell pb-20">
           <SectionHeading
             index="02"
             eyebrow={data.featuresTitle ?? 'Key Features'}
@@ -191,7 +191,7 @@ export function OfferingPage({ data }: { data: OfferingData }) {
 
       {data.chips && (
         <section
-          className="mx-auto max-w-7xl px-6 pb-20 sm:px-10"
+          className="container-shell pb-20"
           data-testid="offering-chips"
         >
           <SectionHeading
@@ -213,7 +213,7 @@ export function OfferingPage({ data }: { data: OfferingData }) {
       )}
 
       {data.audience && (
-        <section className="mx-auto max-w-7xl px-6 pb-20 sm:px-10">
+        <section className="container-shell pb-20">
           <SectionHeading
             index="02"
             eyebrow={data.audienceTitle ?? 'Who Can Participate?'}
@@ -236,7 +236,7 @@ export function OfferingPage({ data }: { data: OfferingData }) {
 
       {data.items && (
         <section className="bg-[#EEF0EA] py-20">
-          <div className="mx-auto max-w-7xl px-6 sm:px-10">
+          <div className="container-shell">
             <SectionHeading
               index="03"
               eyebrow={data.listTitle ?? 'Programs'}
@@ -259,7 +259,7 @@ export function OfferingPage({ data }: { data: OfferingData }) {
 
       {data.gallery && (
         <section
-          className="mx-auto max-w-7xl px-6 py-20 sm:px-10"
+          className="container-shell py-20"
           data-testid="offering-gallery"
         >
           <SectionHeading
@@ -302,6 +302,7 @@ export function OfferingPage({ data }: { data: OfferingData }) {
             <img
               src={data.cta.img}
               alt=""
+              aria-hidden="true"
               loading="lazy"
               decoding="async"
               className="absolute inset-0 h-full w-full object-cover opacity-40"

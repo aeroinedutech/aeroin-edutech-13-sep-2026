@@ -17,8 +17,8 @@ import {
   Send,
   Youtube,
 } from 'lucide-react';
-import { PageHero } from '@/components/revamp/page-hero';
 import { Reveal } from '@/components/revamp/ui';
+import { XLogo } from '@/components/revamp/icons';
 import { COUNTRIES } from '@/lib/countries';
 import { ALL_PROGRAMS_WITH_RESEARCH } from '@/lib/courses';
 import {
@@ -161,27 +161,17 @@ export function ContactClient() {
     [Facebook, SITE.facebook, 'facebook'],
     [Instagram, SITE.instagram, 'instagram'],
     [Linkedin, SITE.linkedin, 'linkedin'],
+    [XLogo, SITE.twitter, 'x (twitter)'],
     [MessageCircle, SITE.whatsapp, 'whatsapp'],
     [Youtube, SITE.youtube, 'youtube'],
   ] as const;
 
   return (
     <div data-testid="contact-page">
-      <PageHero
-        testId="contact-hero"
-        eyebrow="/ Contact"
-        lines={[
-          'Get in',
-          <span key="touch" className="text-[#0047FF]">
-            Touch.
-          </span>,
-        ]}
-        text="Have questions about our programs? We're here to help."
-      />
 
-      <section className="mx-auto grid max-w-7xl gap-10 px-6 pb-28 sm:px-10 lg:grid-cols-[0.8fr_1.2fr]">
-        <div className="space-y-4">
-          <Reveal className="rounded-[1.4rem] border border-[#0A1640]/10 bg-white p-6">
+      <section className="container-shell grid grid-cols-1 gap-8 pb-16 pt-[clamp(9rem,12vw,13rem)] lg:grid-cols-[0.85fr_1.15fr] lg:gap-10">
+        <div className="grid content-start gap-3 sm:grid-cols-2 lg:grid-cols-1">
+          <Reveal className="rounded-xl border border-[#0A1640]/10 bg-white p-5">
             <p className="font-display text-2xl font-semibold text-[#0A1640]">
               Aeroin EduTech
             </p>
@@ -204,7 +194,7 @@ export function ContactClient() {
                 target={['whatsapp', 'address'].includes(item.k) ? '_blank' : undefined}
                 rel="noreferrer"
                 data-testid={`contact-${item.k}`}
-                className="group flex items-center gap-5 rounded-[1.4rem] border border-[#0A1640]/10 bg-white p-6 transition-colors duration-500 hover:border-[#0047FF] hover:bg-[#0047FF]"
+                className="group flex items-center gap-5 rounded-xl border border-[#0A1640]/10 bg-white p-5 transition-colors duration-500 hover:border-[#0047FF] hover:bg-[#0047FF]"
               >
                 <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-[#0047FF]/10 text-[#0047FF] transition-colors duration-500 group-hover:bg-white/20 group-hover:text-white">
                   <item.icon className="h-5 w-5" />
@@ -221,7 +211,7 @@ export function ContactClient() {
             </Reveal>
           ))}
 
-          <Reveal delay={0.2} className="rounded-[1.4rem] bg-[#0A1640] p-6 text-white">
+          <Reveal delay={0.2} className="rounded-xl bg-[#0A1640] p-5 text-white">
             <p className="eyebrow text-orange-300">Follow the journey</p>
             <div className="mt-4 flex flex-wrap gap-3">
               {socials.map(([Icon, href, label]) => (

@@ -24,7 +24,7 @@ export function PageHero({
     >
       <div className="blueprint absolute inset-0 [mask-image:radial-gradient(ellipse_at_20%_30%,black_30%,transparent_75%)]" />
       <div className="absolute -right-32 top-10 h-[420px] w-[420px] rounded-full bg-[#FF5A1F]/10 blur-[120px]" />
-      <div className="relative mx-auto max-w-7xl px-6 sm:px-10">
+      <div className="relative container-shell">
         <motion.p
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}

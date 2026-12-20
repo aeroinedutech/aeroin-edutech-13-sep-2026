@@ -1,5 +1,11 @@
+import type { Metadata } from 'next';
 import { XCircle } from 'lucide-react';
 import { ArrowButton } from '@/components/revamp/ui';
+
+export const metadata: Metadata = {
+  title: 'Payment Unsuccessful | Aeroin EduTech',
+  robots: { index: false, follow: false },
+};
 
 export default function PaymentFailedPage() {
   return (

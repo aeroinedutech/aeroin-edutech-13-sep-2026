@@ -11,6 +11,7 @@ import {
 import { FilterSelect } from '@/components/revamp/filter-select';
 import { ProgramCard, toCard, type CardProgram } from '@/components/revamp/program-card';
 import { ArrowButton, HeadlineLines, SectionHeading } from '@/components/revamp/ui';
+import { ABOUT_DOMAINS } from '@/lib/revamp-data';
 
 const CATEGORY_TABS: [string, string][] = [
   ['all', 'All Programs'],
@@ -24,7 +25,9 @@ const programs: CardProgram[] = ALL_PROGRAMS.map(toCard).filter(
 const researchPrograms: CardProgram[] =
   RESEARCH_INTERNSHIP_PROGRAMS.map(toCard);
 
-const SUBJECTS = [...new Set(programs.flatMap((program) => program.tags))];
+const SUBJECTS = ABOUT_DOMAINS.filter((domain) =>
+  programs.some((program) => program.tags.includes(domain)),
+);
 const LEVELS = ['Beginner', 'Intermediate', 'Advanced'];
 
 export function ProgramsClient() {
@@ -68,7 +71,7 @@ export function ProgramsClient() {
         data-testid="programs-hero"
       >
         <div className="blueprint absolute inset-0 [mask-image:radial-gradient(ellipse_at_20%_30%,black_30%,transparent_75%)]" />
-        <div className="relative mx-auto max-w-7xl px-6 sm:px-10">
+        <div className="relative container-shell">
           <span className="inline-flex items-center gap-2 rounded-full bg-[#FF5A1F]/10 px-4 py-1.5 text-xs font-semibold text-[#C2410C]">
             <Rocket className="h-3.5 w-3.5" /> Admissions Open
           </span>
@@ -83,8 +86,9 @@ export function ProgramsClient() {
             />
           </h1>
           <p className="mt-8 max-w-2xl text-base leading-relaxed text-[#0A1640]/75 md:text-lg">
-            Explore industry-focused programs in Space Technology, Aerospace, AI,
-            Robotics, Satellites and more.
+            Explore industry-focused programs in Rocket Propulsion, CubeSat
+            Technology, Satellite Systems, Space Robotics, Drones &amp; UAVs
+            and more.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             {[
@@ -129,7 +133,7 @@ export function ProgramsClient() {
 
       <section
         id="explore"
-        className="mx-auto max-w-7xl scroll-mt-24 px-6 pb-20 sm:px-10"
+        className="container-shell scroll-mt-24 pb-20"
       >
         <SectionHeading
           index="01"
@@ -139,7 +143,7 @@ export function ProgramsClient() {
         />
 
         <div className="mt-10 flex flex-col gap-3 rounded-[1.4rem] border border-[#0A1640]/10 bg-white/85 p-3 backdrop-blur-xl lg:flex-row lg:items-center">
-          <div className="flex shrink-0 gap-1">
+          <div className="flex flex-wrap gap-1">
             {CATEGORY_TABS.map(([value, label]) => (
               <button
                 key={value}
@@ -236,7 +240,7 @@ export function ProgramsClient() {
         data-testid="programs-research-section"
       >
         <div className="blueprint-dark absolute inset-0" />
-        <div className="relative mx-auto max-w-7xl px-6 sm:px-10">
+        <div className="relative container-shell">
           <SectionHeading
             dark
             index="02"

@@ -90,7 +90,7 @@ function MobileMenu() {
       initial={{ opacity: 0, y: -12 }}
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: -12 }}
-      className="mx-auto mt-2 max-h-[80vh] max-w-7xl overflow-y-auto rounded-[1.6rem] border border-white/60 bg-white/95 p-4 shadow-xl backdrop-blur-xl lg:hidden"
+      className="mx-auto mt-2 max-h-[80vh] w-full max-w-[1440px] overflow-y-auto rounded-[1.6rem] border border-white/60 bg-white/95 p-4 shadow-xl backdrop-blur-xl lg:hidden"
       data-testid="nav-mobile-menu"
     >
       {NAV_LINKS.filter((link) => !link.menu).map((link, index) => (
@@ -146,11 +146,11 @@ export function Navbar() {
 
   return (
     <header
-      className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-6 sm:pt-4"
+      className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-6 sm:pt-4 lg:px-0"
       data-testid="site-header"
     >
       <nav
-        className={`mx-auto flex max-w-7xl items-center justify-between rounded-full border px-4 py-2.5 transition-[background-color,box-shadow,border-color] duration-500 sm:px-6 ${
+        className={`mx-auto flex w-full max-w-[1440px] items-center justify-between rounded-full border px-4 py-2.5 transition-[background-color,box-shadow,border-color] duration-500 sm:px-6 lg:w-[92%] ${
           scrolled || mobileOpen
             ? 'border-white/60 bg-white/80 shadow-[0_8px_32px_rgba(10,22,64,0.08)] backdrop-blur-xl'
             : 'border-transparent bg-transparent'

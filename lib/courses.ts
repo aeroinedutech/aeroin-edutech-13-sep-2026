@@ -3,13 +3,18 @@ import { PRICING_TIERS, STARTING_FEE } from './pricing';
 export type LearnerCategory = 'professional' | 'school' | 'research';
 export type ProgramLevel = 'Beginner' | 'Intermediate' | 'Advanced';
 export type SubjectCategory =
-  | 'Space Technology'
-  | 'AI & Machine Learning'
-  | 'Robotics'
-  | 'Earth Observation'
-  | 'Aerospace Engineering'
-  | 'UAV & Drones'
-  | 'Astronomy';
+  | 'Rocket Propulsion'
+  | 'CubeSat Technology'
+  | 'Satellite Systems'
+  | 'Orbital Mechanics'
+  | 'Aerospace Structures'
+  | 'Aerodynamics'
+  | 'Drones & UAVs'
+  | 'Space Robotics'
+  | 'Engineering Design & Simulation'
+  | 'AI & Emerging Technologies'
+  | 'Research & Innovation'
+  | 'Planetary Exploration';
 
 export interface CurriculumModule {
   title: string;
@@ -59,7 +64,7 @@ export const PROFESSIONAL_PROGRAMS: Program[] = [
       'This advanced program bridges artificial intelligence and space mission design. You will explore how modern ML and reinforcement learning techniques are transforming trajectory optimization, resource budgeting, autonomous spacecraft decision-making and multi-satellite constellation planning. Through a hands-on lunar transfer mission project, you will design and develop an AI-assisted space mission planner.',
     level: 'Advanced',
     learnerCategory: 'professional',
-    subjectCategories: ['AI & Machine Learning', 'Space Technology'],
+    subjectCategories: ['AI & Emerging Technologies', 'Orbital Mechanics'],
     image:
       '/images/hero/ai-powered-space-mission-planning.jpg',
     topics: [
@@ -117,7 +122,7 @@ export const PROFESSIONAL_PROGRAMS: Program[] = [
       'Combine satellite remote sensing with modern deep learning. You will work through the full Earth Observation pipeline — from image preprocessing and atmospheric correction to semantic segmentation, object detection and time-series change detection. The capstone project builds an AI-based system for land-cover mapping or disaster monitoring using real satellite datasets.',
     level: 'Advanced',
     learnerCategory: 'professional',
-    subjectCategories: ['Earth Observation', 'AI & Machine Learning'],
+    subjectCategories: ['Satellite Systems', 'AI & Emerging Technologies'],
     image:
       'https://images.pexels.com/photos/30596893/pexels-photo-30596893.png?auto=compress&cs=tinysrgb&w=1260',
     topics: [
@@ -180,7 +185,7 @@ export const PROFESSIONAL_PROGRAMS: Program[] = [
       'A comprehensive program on planetary rover engineering — from chassis and suspension design to autonomous perception, SLAM and path planning. You will work in ROS/ROS2, fuse IMU, LiDAR and camera data, and implement AI-based terrain analysis. The capstone project is a simulated autonomous rover capable of perception, navigation and obstacle avoidance.',
     level: 'Advanced',
     learnerCategory: 'professional',
-    subjectCategories: ['Robotics', 'Space Technology', 'AI & Machine Learning'],
+    subjectCategories: ['Space Robotics', 'AI & Emerging Technologies'],
     image:
       'https://images.pexels.com/photos/73910/mars-mars-rover-space-travel-robot-73910.jpeg?auto=compress&cs=tinysrgb&w=1260',
     topics: [
@@ -245,7 +250,7 @@ export const PROFESSIONAL_PROGRAMS: Program[] = [
       'Explore decentralized intelligence and collective behavior in multi-robot systems. From boids and flocking to multi-agent reinforcement learning and game-theoretic coordination, you will design and simulate a multi-robot swarm for cooperative exploration and mapping. The program covers consensus algorithms, formation control, collision avoidance and swarm-based satellite constellations.',
     level: 'Advanced',
     learnerCategory: 'professional',
-    subjectCategories: ['Robotics', 'AI & Machine Learning', 'Space Technology'],
+    subjectCategories: ['Space Robotics', 'AI & Emerging Technologies'],
     image:
       'https://images.pexels.com/photos/29320998/pexels-photo-29320998.jpeg?auto=compress&cs=tinysrgb&w=1260',
     topics: [
@@ -312,7 +317,7 @@ export const PROFESSIONAL_PROGRAMS: Program[] = [
       'Apply AI to real planetary datasets from NASA PDS and ISRO missions. You will build models for terrain classification, hazard detection, mineral mapping and autonomous science-target selection. The capstone project develops an AI model for autonomous planetary target selection using lunar or Martian surface imagery, covering deep-space autonomy and human-AI collaboration.',
     level: 'Advanced',
     learnerCategory: 'professional',
-    subjectCategories: ['AI & Machine Learning', 'Space Technology', 'Astronomy'],
+    subjectCategories: ['AI & Emerging Technologies', 'Planetary Exploration'],
     image:
       'https://images.pexels.com/photos/8474472/pexels-photo-8474472.jpeg?auto=compress&cs=tinysrgb&w=1260',
     topics: [
@@ -378,7 +383,7 @@ export const PROFESSIONAL_PROGRAMS: Program[] = [
       'A hands-on program covering the full CubeSat development lifecycle. You will explore satellite subsystems including power, communication, ADCS, payload and onboard computing, then design and simulate a CubeSat mission. The program emphasizes practical engineering with industry-standard tools and processes.',
     level: 'Intermediate',
     learnerCategory: 'professional',
-    subjectCategories: ['Space Technology', 'Aerospace Engineering'],
+    subjectCategories: ['CubeSat Technology', 'Satellite Systems'],
     image:
       'https://images.pexels.com/photos/60132/pexels-photo-60132.jpeg?auto=compress&cs=tinysrgb&w=1260',
     topics: [
@@ -432,7 +437,7 @@ export const PROFESSIONAL_PROGRAMS: Program[] = [
       'A deep-dive into rocket propulsion theory and CFD simulation. Covering solid, liquid and hybrid propulsion systems, nozzle design, combustion analysis and CFD modeling, this program combines theoretical foundations with practical simulation work.',
     level: 'Advanced',
     learnerCategory: 'professional',
-    subjectCategories: ['Aerospace Engineering', 'Space Technology'],
+    subjectCategories: ['Rocket Propulsion', 'Engineering Design & Simulation'],
     image:
       'https://images.pexels.com/photos/586054/pexels-photo-586054.jpeg?auto=compress&cs=tinysrgb&w=1260',
     topics: [
@@ -490,7 +495,7 @@ export const PROFESSIONAL_PROGRAMS: Program[] = [
       'A comprehensive UAV technology program covering drone design, flight dynamics, autopilot systems, sensor integration and autonomous programming. You will explore fixed-wing and multirotor platforms, mission planning and autonomous navigation.',
     level: 'Intermediate',
     learnerCategory: 'professional',
-    subjectCategories: ['UAV & Drones', 'Robotics', 'Aerospace Engineering'],
+    subjectCategories: ['Drones & UAVs'],
     image:
       'https://images.pexels.com/photos/3823555/pexels-photo-3823555.jpeg?auto=compress&cs=tinysrgb&w=1260',
     topics: [
@@ -547,7 +552,7 @@ export const PROFESSIONAL_PROGRAMS: Program[] = [
       'An intermediate-level program focused on robotic systems designed for space environments. Covering robotic manipulators, mobile robots, space mechanisms and autonomous operations, this program prepares you for careers in space robotics and autonomous systems.',
     level: 'Intermediate',
     learnerCategory: 'professional',
-    subjectCategories: ['Robotics', 'Space Technology'],
+    subjectCategories: ['Space Robotics'],
     image:
       'https://space.site.hw.ac.uk/wp-content/uploads/sites/94/2025/02/Space-robotic.jpg',
     topics: [
@@ -600,7 +605,7 @@ export const PROFESSIONAL_PROGRAMS: Program[] = [
       'A rigorous program in orbital mechanics and mission design. From Keplerian orbits and perturbations to interplanetary trajectory design and mission analysis, you will learn the mathematical foundations and practical tools used in real space mission planning.',
     level: 'Advanced',
     learnerCategory: 'professional',
-    subjectCategories: ['Space Technology', 'Aerospace Engineering'],
+    subjectCategories: ['Orbital Mechanics', 'Satellite Systems'],
     image:
       'https://images.pexels.com/photos/23789/pexels-photo.jpg?auto=compress&cs=tinysrgb&w=1260',
     topics: [
@@ -655,7 +660,7 @@ export const PROFESSIONAL_PROGRAMS: Program[] = [
       'A program covering aerodynamic theory and computational flow analysis. From airfoil theory and compressible flow to CFD simulation of aerodynamic bodies, you will develop the skills to analyze and optimize aerodynamic performance.',
     level: 'Intermediate',
     learnerCategory: 'professional',
-    subjectCategories: ['Aerospace Engineering'],
+    subjectCategories: ['Aerodynamics', 'Engineering Design & Simulation'],
     image:
       'https://images.pexels.com/photos/19716542/pexels-photo-19716542.jpeg?auto=compress&cs=tinysrgb&w=1260',
     topics: [
@@ -707,7 +712,7 @@ export const PROFESSIONAL_PROGRAMS: Program[] = [
       'A program on aerospace structural engineering. Covering stress analysis, structural design, composite materials and finite element analysis, you will learn to design and analyze lightweight, high-strength aerospace structures.',
     level: 'Intermediate',
     learnerCategory: 'professional',
-    subjectCategories: ['Aerospace Engineering'],
+    subjectCategories: ['Aerospace Structures'],
     image:
       'https://images.pexels.com/photos/19101570/pexels-photo-19101570.jpeg?auto=compress&cs=tinysrgb&w=1260',
     topics: [
@@ -760,7 +765,7 @@ export const PROFESSIONAL_PROGRAMS: Program[] = [
       'A dedicated 6-month weekend program on aerospace system design and simulation. Covering the full design cycle from conceptual design to simulation and optimization, you will learn multidisciplinary approaches to aerospace vehicle design. Classes are conducted only on weekends, making it ideal for working professionals and college students.',
     level: 'Advanced',
     learnerCategory: 'professional',
-    subjectCategories: ['Aerospace Engineering', 'Space Technology'],
+    subjectCategories: ['Engineering Design & Simulation', 'Aerospace Structures'],
     image: '/image-copy.png',
     learningMode: 'Weekends Only',
     customPricing: {
@@ -822,7 +827,7 @@ export const SCHOOL_PROGRAMS: Program[] = [
       'An engaging introduction to satellite technology designed for young learners. Students explore how CubeSats are built, launched and operated, then design and build their own model CubeSat with guidance from mentors.',
     level: 'Beginner',
     learnerCategory: 'school',
-    subjectCategories: ['Space Technology'],
+    subjectCategories: ['CubeSat Technology', 'Satellite Systems'],
     image:
       'https://images.pexels.com/photos/60133/pexels-photo-60133.jpeg?auto=compress&cs=tinysrgb&w=1260',
     topics: [
@@ -871,7 +876,7 @@ export const SCHOOL_PROGRAMS: Program[] = [
       'A fun, safe and educational program on rocket science for school students. Learn how rockets fly, what makes them go up, and build simple model rockets while exploring the exciting world of space launch.',
     level: 'Beginner',
     learnerCategory: 'school',
-    subjectCategories: ['Space Technology', 'Aerospace Engineering'],
+    subjectCategories: ['Rocket Propulsion'],
     image:
       'https://images.pexels.com/photos/73871/rocket-launch-rocket-take-off-nasa-73871.jpeg?auto=compress&cs=tinysrgb&w=1260',
     topics: [
@@ -920,7 +925,7 @@ export const SCHOOL_PROGRAMS: Program[] = [
       'An exciting introduction to drone technology for school students. Learn how drones fly, explore their components, and program simple autonomous missions while understanding drone safety and applications.',
     level: 'Beginner',
     learnerCategory: 'school',
-    subjectCategories: ['UAV & Drones', 'Robotics'],
+    subjectCategories: ['Drones & UAVs'],
     image:
       'https://images.pexels.com/photos/3722737/pexels-photo-3722737.jpeg?auto=compress&cs=tinysrgb&w=1260',
     topics: [
@@ -969,7 +974,7 @@ export const SCHOOL_PROGRAMS: Program[] = [
       'A hands-on robotics program inspired by planetary rovers. Students learn basic robotics, build simple rovers, program them to navigate obstacles, and explore how real space robots explore other planets.',
     level: 'Beginner',
     learnerCategory: 'school',
-    subjectCategories: ['Robotics', 'Space Technology'],
+    subjectCategories: ['Space Robotics'],
     image:
       'https://my.avnet.com/wcm/connect/b6fcca93-8c91-494e-ae37-536dfad131a8/canadarm2-dextre-robotic-hand.jpg?MOD=AJPERES&ContentCache=NONE&CACHE=NONE&CVID=oMqkNRj',
     topics: [
@@ -1018,7 +1023,7 @@ export const SCHOOL_PROGRAMS: Program[] = [
       'A fascinating journey through the universe for school students. Explore stars, planets, galaxies, black holes and the science behind them through engaging activities, observations and simple experiments.',
     level: 'Beginner',
     learnerCategory: 'school',
-    subjectCategories: ['Astronomy', 'Space Technology'],
+    subjectCategories: ['Planetary Exploration'],
     image:
       'https://images.pexels.com/photos/8148340/pexels-photo-8148340.jpeg?auto=compress&cs=tinysrgb&w=1260',
     topics: [
@@ -1071,7 +1076,7 @@ export const RESEARCH_INTERNSHIP_PROGRAMS: Program[] = [
       'A 3-month research internship focused on applying artificial intelligence and machine learning to space mission planning. Participants work through theory, design, simulation, and research to develop an AI-assisted space mission optimization model, culminating in a research paper.',
     level: 'Advanced',
     learnerCategory: 'research',
-    subjectCategories: ['AI & Machine Learning', 'Space Technology'],
+    subjectCategories: ['AI & Emerging Technologies', 'Orbital Mechanics'],
     image:
       'https://images.pexels.com/photos/17483870/pexels-photo-17483870.png?auto=compress&cs=tinysrgb&w=1260',
     topics: [
@@ -1124,7 +1129,7 @@ export const RESEARCH_INTERNSHIP_PROGRAMS: Program[] = [
       'A 3-month research internship combining satellite remote sensing with deep learning. Participants work through the full Earth Observation pipeline and conduct original research in AI-based geospatial analysis, culminating in a research paper.',
     level: 'Advanced',
     learnerCategory: 'research',
-    subjectCategories: ['Earth Observation', 'AI & Machine Learning'],
+    subjectCategories: ['Satellite Systems', 'AI & Emerging Technologies'],
     image:
       'https://images.pexels.com/photos/30596893/pexels-photo-30596893.png?auto=compress&cs=tinysrgb&w=1260',
     topics: [
@@ -1177,7 +1182,7 @@ export const RESEARCH_INTERNSHIP_PROGRAMS: Program[] = [
       'A 3-month research internship focused on planetary rover engineering and autonomous navigation. Participants conduct research in rover perception, SLAM, and AI-based terrain analysis, culminating in a research paper.',
     level: 'Advanced',
     learnerCategory: 'research',
-    subjectCategories: ['Robotics', 'Space Technology', 'AI & Machine Learning'],
+    subjectCategories: ['Space Robotics', 'AI & Emerging Technologies'],
     image:
       'https://images.pexels.com/photos/73910/mars-mars-rover-space-travel-robot-73910.jpeg?auto=compress&cs=tinysrgb&w=1260',
     topics: [
@@ -1230,7 +1235,7 @@ export const RESEARCH_INTERNSHIP_PROGRAMS: Program[] = [
       'A 3-month research internship focused on rocket propulsion and computational fluid dynamics. Participants conduct original research in propulsion system design and CFD simulation, culminating in a research paper.',
     level: 'Advanced',
     learnerCategory: 'research',
-    subjectCategories: ['Aerospace Engineering', 'Space Technology'],
+    subjectCategories: ['Rocket Propulsion', 'Engineering Design & Simulation'],
     image:
       'https://images.pexels.com/photos/586054/pexels-photo-586054.jpeg?auto=compress&cs=tinysrgb&w=1260',
     topics: [
@@ -1283,7 +1288,7 @@ export const RESEARCH_INTERNSHIP_PROGRAMS: Program[] = [
       'A 3-month research internship focused on orbital mechanics and mission design. Participants conduct original research in trajectory optimization, orbital perturbations, or interplanetary mission design, culminating in a research paper.',
     level: 'Advanced',
     learnerCategory: 'research',
-    subjectCategories: ['Space Technology', 'Aerospace Engineering'],
+    subjectCategories: ['Orbital Mechanics', 'Satellite Systems'],
     image:
       'https://images.pexels.com/photos/23789/pexels-photo.jpg?auto=compress&cs=tinysrgb&w=1260',
     topics: [
@@ -1336,7 +1341,7 @@ export const RESEARCH_INTERNSHIP_PROGRAMS: Program[] = [
       'A 3-month research internship applying AI to real planetary datasets from NASA PDS and ISRO missions. Participants conduct original research in terrain classification, hazard detection, or autonomous science-target selection, culminating in a research paper.',
     level: 'Advanced',
     learnerCategory: 'research',
-    subjectCategories: ['AI & Machine Learning', 'Space Technology', 'Astronomy'],
+    subjectCategories: ['AI & Emerging Technologies', 'Planetary Exploration'],
     image:
       'https://images.pexels.com/photos/8474472/pexels-photo-8474472.jpeg?auto=compress&cs=tinysrgb&w=1260',
     topics: [
